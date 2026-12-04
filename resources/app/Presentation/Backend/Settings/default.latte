@@ -1,23 +1,21 @@
 {templateType App\Presentation\Backend\Settings\SettingsTemplate}
-{block title}{_'Website settings'}{/block}
+{block title}{='Website settings'|translate}{/block}
 {block content}
-	{embed ../Accessory/Widget/@content.latte}
+	{embed '../../Accessory/Widget/@box.latte'}
 		{block content}
 			<header class="mb-4 pb-2 border-bottom">
-				<h1 n:block="title" class="h5 mb-1">{_'Website settings'}</h1>
-				<p class="small text-body-secondary mb-0">{_'Set the basic information about the website.'}</p>
+				<h1 n:block="title" class="h5 mb-1">{='Website settings'|translate}</h1>
+				<p class="small text-body-secondary mb-0">{='Set the basic information about the website.'|translate}</p>
 			</header>
 
-			{* one setting in a row, its name on the left and its field on the right (under each other on a phone);
-			   the rows keep a readable width on a wide screen and the button stands at their right end *}
 			<div class="row">
 				<div class="col-xl-8">
-					{embed '../../Accessory/Widget/@form.latte', name: 'settings', defaultClass: false}
+					{embed '../../Accessory/Widget/@form.latte', name: 'settings', grid: false}
 						{block form}
 							<div n:foreach="$settingControls as $name" class="row mb-3">
-								{label $name, class => 'col-sm-4 col-form-label fw-semibold' /}
+								{label $name, class: 'col-sm-4 col-form-label fw-semibold' /}
 								<div class="col-sm-8 form-error">
-									{input $name, class => 'form-control'}
+									{input $name, class: 'form-control'}
 								</div>
 							</div>
 							<div class="d-flex justify-content-end">

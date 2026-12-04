@@ -4,8 +4,6 @@ namespace App\Core\Settings;
 
 use Nette\Application\UI\Presenter;
 use Nette\DI\Attributes\Inject;
-use Tracy\Debugger;
-use Tracy\ILogger;
 
 
 trait SettingsRequire
@@ -17,14 +15,9 @@ trait SettingsRequire
 	public function injectSettings(Presenter $presenter): void
 	{
 		$presenter->onRender[] = function () use ($presenter) {
-			try {
-				$presenter->template->settings = new Settings(
-					$this->settingsRepository->getSettings(),
-				);
-
-			} catch (\Throwable $e) {
-				Debugger::log($e, ILogger::EXCEPTION);
-			}
+			$presenter->template->settings = new Settings(
+				$this->settingsRepository->getSettings(),
+			);
 		};
 	}
 }

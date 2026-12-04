@@ -20,8 +20,8 @@ composer require drago-ex/project-settings
 ```
 
 [Project Tools](https://github.com/drago-ex/project-tools) copies the files of the package into the project,
-where you adapt them. It also replaces `Accessory/Widget/@brand.latte` of the layouts once with one that shows
-the `website` setting.
+where you adapt them. It also replaces the brand of [Drago UI](https://github.com/drago-ex/drago-ui) (`Accessory/Widget/@brand.latte`,
+used by all layouts) once with one that shows the `website` setting.
 
 ## Database
 
@@ -50,15 +50,17 @@ name and the description.
 {link :Backend:Settings:}
 ```
 
-The menu item comes from `Backend/Settings/2.menu.neon` with
-[Backend UI](https://github.com/drago-ex/project-backend-ui). The form has a field for every row of `settings`,
+The menu item comes from `Backend/Settings/SettingsMenu.php` (a `MenuProvider`) of
+[Drago UI](https://github.com/drago-ex/drago-ui). The form has a field for every row of `settings`,
 labelled by its name; it does not create rows (see [Database](#database)). Add another setting as a row, e.g. by an
 `INSERT` in a migration of your project (`migrations/`), and the translation of its name to
 `Backend/Settings/Translate/cs.neon`.
 
 ## Use in Presenters and Templates
 
-Add the trait to a base presenter whose templates need the settings:
+The brand of every layout reads the website name from the settings, so add the trait to `BasePresenter`, which
+all presenters extend ([Project Preset](https://github.com/drago-ex/project-preset) installs both files below
+already wired):
 
 ```php
 use App\Core\Settings\SettingsRequire;
@@ -70,8 +72,7 @@ abstract class BasePresenter extends Presenter
 }
 ```
 
-and the property to the template class of those presenters (the trait sets it before rendering; without it PHP
-reports a dynamic property):
+and the property to `BaseTemplate` (the trait sets it before rendering; without it PHP reports a dynamic property):
 
 ```php
 use App\Core\Settings\Settings;
@@ -88,11 +89,9 @@ abstract class BaseTemplate extends ExtraTemplate
 
 {$settings->get('website')}
 {$settings->get('description')}
-
-{if $settings->has('website')}
-	{$settings->get('website')}
-{/if}
 ```
+
+Templates read the settings directly; reading a setting without its row throws an exception.
 
 ## Permissions
 

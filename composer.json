@@ -7,14 +7,13 @@
 		"php": ">=8.3 <9",
 		"nette/application": "^3.0",
 		"nette/di": "^3.0",
-		"tracy/tracy": "^2.0",
-		"drago-ex/translator": "^4.0.1",
+		"drago-ex/translator": "^5.0",
 		"drago-ex/database": "^5.0",
 		"drago-ex/migration": "^1.0",
-		"drago-ex/application": "^5.0",
+		"drago-ex/application": "^6.0",
 		"drago-ex/project-backend": "^1.0",
-		"drago-ex/project-backend-ui": "^1.0",
-		"drago-ex/form": "^4.0",
+		"drago-ex/drago-ui": "^1.0",
+		"drago-ex/form": "^5.0",
 		"drago-ex/permission": "^2.0"
 	},
 	"require-dev": {
@@ -29,7 +28,7 @@
 					"resources/app": "app"
 				},
 				"replace-once": true,
-				"replace-priority": 100,
+				"replace-priority": 250,
 				"replace": {
 					"resources/brand/@brand.latte": "app/Presentation/Accessory/Widget/@brand.latte"
 				}

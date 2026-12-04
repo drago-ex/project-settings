@@ -1,5 +1,0 @@
-# Item of the administration menu of drago-ex/project-backend-ui (without it the parameter is unused; the key lets a later file extend it).
-parameters:
-	sidebar:
-		System:
-			settings: {title: Settings, link: 'Settings:', icon: bi bi-gear bell}
