@@ -6,6 +6,7 @@ use App\Core\Settings\SettingsEntity;
 use App\Core\Settings\SettingsRepository;
 use App\Presentation\Backend\BackendPresenter;
 use Drago\Application\UI\Alert;
+use Drago\Permission\Edit;
 use Exception;
 use Nette\Application\UI\Form;
 use Nette\DI\Attributes\Inject;
@@ -37,6 +38,7 @@ class SettingsPresenter extends BackendPresenter
 	}
 
 
+	#[Edit]
 	protected function createComponentSettings(): Form
 	{
 		$form = new Form;

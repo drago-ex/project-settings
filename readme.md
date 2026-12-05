@@ -95,7 +95,8 @@ Templates read the settings directly; reading a setting without its row throws a
 
 ## Permissions
 
-The rules are in `Backend/Settings/acl.neon`: the resource `Backend:Settings`, for the administrator only.
-[Project Permission](https://github.com/drago-ex/project-permission) can give the page to other roles.
+The rules are in `Backend/Settings/acl.neon`: the resource `Backend:Settings`, for the administrator only, with
+the privileges `view` (the page) and `edit` (saving the settings).
+[Project Permission](https://github.com/drago-ex/project-permission) can give them to other roles.
 
 The same file describes the privileges (`permissionLabels`) for the permissions page of [Project Permission](https://github.com/drago-ex/project-permission).

@@ -3,7 +3,7 @@ parameters:
 	# descriptions for the permissions page of drago-ex/project-permission
 	permissionLabels:
 		Backend:Settings:
-			settings: Saving the settings
+			edit: Saving the settings
 
 
 security:
